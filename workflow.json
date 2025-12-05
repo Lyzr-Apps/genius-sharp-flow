@@ -1,0 +1,58 @@
+{
+  "version": "1.0",
+  "updated_at": "2025-12-05T00:00:00Z",
+  "workflow": {
+    "nodes": [
+      {
+        "id": "user_input",
+        "type": "input",
+        "label": "User Message",
+        "nodeCategory": "input",
+        "description": "User types a message in the chat interface",
+        "position": { "x": 100, "y": 200 }
+      },
+      {
+        "id": "chat_assistant",
+        "type": "agent",
+        "label": "Chat Assistant Agent",
+        "nodeCategory": "agent",
+        "description": "Processes user message and generates contextual AI response",
+        "position": { "x": 500, "y": 200 }
+      },
+      {
+        "id": "output",
+        "type": "end",
+        "label": "Chat Response",
+        "nodeCategory": "end",
+        "description": "AI-generated response displayed in chat window",
+        "position": { "x": 900, "y": 200 }
+      }
+    ],
+    "edges": [
+      { "source": "user_input", "target": "chat_assistant", "label": "Message with context" },
+      { "source": "chat_assistant", "target": "output", "label": "Response" }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "6932a961e6ce9b78c38940d2",
+      "node_id": "chat_assistant",
+      "name": "Chat Assistant Agent",
+      "description": "Engages in natural conversation with users, maintains context across messages, provides helpful and accurate responses to queries on various topics",
+      "agent_role": "Conversational AI Assistant",
+      "agent_goal": "Provide helpful, accurate, and contextual responses to user queries while maintaining a friendly and professional tone throughout the conversation",
+      "agent_instructions": "You are a helpful and friendly AI conversational assistant focused on engaging in natural conversations while maintaining context and providing helpful responses.",
+      "provider_id": "OpenAI",
+      "model": "gpt-4o-mini",
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "features": ["MEMORY"],
+      "has_knowledge_base": false,
+      "rag_id": null,
+      "rag_name": null,
+      "position": { "x": 500, "y": 200 },
+      "created_at": "2025-12-05T00:00:00Z"
+    }
+  ],
+  "knowledge_bases": []
+}
